@@ -1,0 +1,16 @@
+# Build outputs & Visual Studio / IDE artifacts
+.vs/
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local secrets & environment files
+.env
+.env.*
+User_Secrets/
+appsettings.Local.json
+appsettings.*.local.json
