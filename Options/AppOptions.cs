@@ -18,4 +18,5 @@ public sealed class CleanupJobOptions
     public const string SectionName = "CleanupJob";
     public int RunAtUtcHour { get; set; } = 0;
     public int RunAtUtcMinute { get; set; } = 0;
+    public string CronSecret { get; set; } = string.Empty;
 }

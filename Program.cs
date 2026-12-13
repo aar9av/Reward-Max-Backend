@@ -152,10 +152,23 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = "swagger";
     });
 }
-else
+else if (!string.Equals(Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"), "true", StringComparison.OrdinalIgnoreCase))
 {
     app.UseHttpsRedirection();
 }
+// Allow public HTTPS origins (e.g. GitHub Pages) to reach local loopback APIs under Private Network Access
+app.Use(async (context, next) =>
+{
+    if (string.Equals(
+            context.Request.Headers["Access-Control-Request-Private-Network"],
+            "true",
+            StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Headers["Access-Control-Allow-Private-Network"] = "true";
+    }
+
+    await next();
+});
 app.UseCors();
 app.UseAuthentication();
 app.UseMiddleware<FirebaseUserSyncMiddleware>();

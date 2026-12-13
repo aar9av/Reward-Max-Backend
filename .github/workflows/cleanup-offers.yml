@@ -1,0 +1,27 @@
+name: Nightly Expired Offers Cleanup
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (05:30 IST)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  cleanup-offers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger expired offers purge on Render
+        env:
+          RENDER_BACKEND_URL: ${{ secrets.RENDER_BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$RENDER_BACKEND_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Missing RENDER_BACKEND_URL or CRON_SECRET repository secrets."
+            exit 1
+          fi
+          BASE_URL="${RENDER_BACKEND_URL%/}"
+          curl --fail-with-body -sS --max-time 120 \
+            -X POST \
+            -H "X-Cron-Secret: ${CRON_SECRET}" \
+            "${BASE_URL}/api/jobs/cleanup-offers"
+          echo ""

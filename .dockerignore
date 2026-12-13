@@ -1,0 +1,10 @@
+.git
+.vs
+bin
+obj
+publish
+*.user
+*.suo
+.env
+.env.*
+User_Secrets

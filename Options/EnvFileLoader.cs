@@ -23,7 +23,8 @@ public static class EnvFileLoader
         "GEMINI_MODEL",
         "CACHE_USE_REDIS",
         "REDIS_HOST",
-        "REDIS_PORT"
+        "REDIS_PORT",
+        "CRON_SECRET"
     ];
 
     public static void AddSharedUserSecretsEnv(this ConfigurationManager configuration, string contentRootPath)
@@ -120,6 +121,11 @@ public static class EnvFileLoader
         {
             var redisPort = raw.GetValueOrDefault("REDIS_PORT", "6379");
             mapped["ConnectionStrings:Redis"] = $"{redisHost}:{redisPort}";
+        }
+
+        if (raw.TryGetValue("CRON_SECRET", out var cronSecret) && !string.IsNullOrWhiteSpace(cronSecret))
+        {
+            mapped["CleanupJob:CronSecret"] = cronSecret;
         }
 
         if (mapped.Count > 0)
